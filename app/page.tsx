@@ -32,6 +32,9 @@ export default function Home() {
   const [copied, setCopied] = useState(false);
   const [activeProject,setActiveProject]=useState<number|null>(null);
   const [activeSkill,setActiveSkill]=useState(0);
+  const [scrollProgress,setScrollProgress]=useState(0);
+  useEffect(()=>{const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setScrollProgress(max>0?(window.scrollY/max)*100:0)};window.addEventListener("scroll",update,{passive:true});update();return()=>window.removeEventListener("scroll",update)},[]);
+  const exploreRandomProject=()=>{const index=Math.floor(Math.random()*projects.length);setActiveProject(index);document.getElementById("work")?.scrollIntoView({behavior:"smooth"})};
   const email = "caesarsydney7@gmail.com";
   const copyEmail = async () => {
     try { await navigator.clipboard.writeText(email); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }
@@ -60,11 +63,11 @@ export default function Home() {
           <h1 className="hero-title-animate">DESIGNING<br/><span className="outline">WHAT&apos;S</span> <em>NEXT.</em></h1>
           <div className="hero-side hero-side-animate"><span className="side-index">01 / 04</span><p>I&apos;m Caesar — a web designer and digital creative focused on turning ambitious ideas into thoughtful online experiences.</p><a href="#work" className="round-link" aria-label="Explore selected work"><ArrowDownRight/></a></div>
         </div>
-        <div className="hero-bottom"><span>CREATIVE THINKING. DIGITAL CRAFT.</span><a href="#work">SCROLL TO EXPLORE <ArrowDownRight size={14}/></a><span className="hero-year">© MMXXVI</span></div>
+        <div className="hero-bottom"><span>CREATIVE THINKING. DIGITAL CRAFT.</span><a href="#work">SCROLL TO EXPLORE <ArrowDownRight size={14}/></a><button className="surprise-button" onClick={exploreRandomProject}>SURPRISE ME <Asterisk size={14}/></button><span className="hero-year">© MMXXVI</span></div>
         <div className="hero-orbit" aria-hidden="true"><div className="orbit-ring ring-one"/><div className="orbit-ring ring-two"/><div className="orbit-core">C<span>.</span></div><span className="orbit-label">IDEAS IN<br/>MOTION ↗</span></div>
       </section>
 
-      <section className="intro-band"><div className="shell intro-inner"><span className="eyebrow">THE APPROACH</span><p>Good design gets attention.<br/><span>Great experiences earn trust.</span></p><span className="intro-note">I bring design, technology<br/>and intention into one place.</span></div></section>
+      <div className="marquee-band" aria-label="Design build create repeat"><div className="marquee-track">{Array.from({length:4},(_,i)=><span key={i}>DESIGN <b>✳</b> BUILD <b>✳</b> CREATE <b>✳</b> REPEAT <b>✳</b> </span>)}</div></div>\n\n      <section className="intro-band"><div className="shell intro-inner"><span className="eyebrow">THE APPROACH</span><p>Good design gets attention.<br/><span>Great experiences earn trust.</span></p><span className="intro-note">I bring design, technology<br/>and intention into one place.</span></div></section>
 
       <section className="section shell" id="work">
         <div className="section-head"><div><span className="eyebrow">01 — SELECTED WORK</span><h2>Ideas made<br/><em>tangible.</em></h2></div><p>A growing body of original digital work, shaped by curiosity, problem-solving and a love for building things that matter.</p></div>
