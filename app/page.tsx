@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Asterisk, Code2, Github, Instagram, Mail, Menu, MessageCircle, MoveUpRight, X, Layers3, Lightbulb, MonitorSmartphone, Rocket, MousePointer2 } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Asterisk, Code2, Github, Instagram, Mail, Menu, MessageCircle, MoveUpRight, X, Layers3, Lightbulb, MonitorSmartphone, Rocket } from "lucide-react";
 
 const projects = [
   { number: "01", name: "KIMZ Agrimarket", type: "Agricultural marketplace · Digital product", year: "2026", tone: "lime", description: "A digital agricultural marketplace designed to connect farmers, buyers and the people who move products.", challenge: "How might agricultural trade feel as accessible and intuitive as the best modern commerce platforms?", approach: "Building a marketplace experience with distinct customer, farmer and administration journeys, with a focus on clear information architecture, trust and practical commerce workflows.", focus: ["Marketplace experience", "Multi-role journeys", "Commerce interface"], status: "Active project · In development", href: "https://kimz-agrimarket.com" },
@@ -27,17 +27,6 @@ const process = [
  {n:"04",icon:Rocket,title:"Refine",desc:"Test the experience, improve the details and keep iterating until the result feels considered."},
 ];
 
-function CustomCursor(){
- const [point,setPoint]=useState({x:-100,y:-100,active:false});
- useEffect(()=>{
-  const move=(e:PointerEvent)=>setPoint({x:e.clientX,y:e.clientY,active:true});
-  const leave=()=>setPoint(v=>({...v,active:false}));
-  window.addEventListener("pointermove",move); document.addEventListener("mouseleave",leave);
-  return()=>{window.removeEventListener("pointermove",move);document.removeEventListener("mouseleave",leave)};
- },[]);
- return <div className={point.active?"custom-cursor visible":"custom-cursor"} style={{transform:`translate3d(${point.x}px,${point.y}px,0)`}} aria-hidden="true"><MousePointer2 size={17}/></div>;
-}
-
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -51,7 +40,6 @@ export default function Home() {
 
   return (
     <main>
-      <CustomCursor/>
       <div className="grain" aria-hidden="true" />
       <header className="nav shell">
         <a className="wordmark" href="#top" aria-label="Caesar Mwebembezi home"><span className="mark">C<span>.</span></span><span className="wordmark-name">CAESAR MWEBEMBEZI<small>INDEPENDENT DIGITAL CREATIVE</small></span></a>
