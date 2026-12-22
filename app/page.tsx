@@ -43,6 +43,7 @@ export default function Home() {
 
   return (
     <main>
+      <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <header className="nav shell">
         <a className="wordmark" href="#top" aria-label="Caesar Mwebembezi home"><span className="mark">C<span>.</span></span><span className="wordmark-name">CAESAR MWEBEMBEZI<small>INDEPENDENT DIGITAL CREATIVE</small></span></a>
