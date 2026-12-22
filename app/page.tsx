@@ -15,7 +15,7 @@ const skills = ["Web design", "Frontend development", "UI / UX design", "Respons
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const email = "hello@caesarmwebembezi.com";
+  const email = "caesarsydney7@gmail.com";
   const copyEmail = async () => {
     try { await navigator.clipboard.writeText(email); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }
     catch { window.location.href = "mailto:" + email; }
@@ -60,7 +60,7 @@ export default function Home() {
 
       <section className="contact-section" id="contact"><div className="shell"><span className="eyebrow">04 — HAVE A GOOD ONE IN MIND?</span><h2>LET&apos;S MAKE<br/><em>IT HAPPEN.</em></h2><div className="contact-bottom"><p>Have a project, an idea, or a challenge worth solving? I&apos;d love to hear about it.</p><button className="contact-email" onClick={copyEmail}>{copied ? "EMAIL COPIED ✓" : "COPY EMAIL ADDRESS"} <ArrowUpRight size={18}/></button></div></div></section>
 
-      <footer className="footer shell"><a className="footer-brand" href="#top">CAESAR<span>.</span></a><span>DESIGNED WITH INTENTION · © 2026</span><div className="socials"><a href="https://github.com/caesarsydney7-crypto" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a><a href="https://dribbble.com/" target="_blank" rel="noreferrer" aria-label="Dribbble"><Dribbble/></a></div><a className="back-top" href="#top">BACK TO TOP <MoveUpRight size={14}/></a></footer>
+      <footer className="footer shell"><a className="footer-brand" href="#top">CAESAR<span>.</span></a><span>DESIGNED WITH INTENTION · © 2026</span><div className="socials"><a href="https://github.com/caesarsydney7-crypto" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a><a href="https://www.instagram.com/its_czar_/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a><a href="https://dribbble.com/" target="_blank" rel="noreferrer" aria-label="Dribbble"><Dribbble/></a></div><a className="back-top" href="#top">BACK TO TOP <MoveUpRight size={14}/></a></footer>
     </main>
   );
 }
