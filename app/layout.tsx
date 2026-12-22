@@ -4,7 +4,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Caesar Mwebembezi — Web Designer & Digital Creative",
   description: "The portfolio of Caesar Mwebembezi. Crafting thoughtful digital experiences through web design, frontend development and creative technology.",
-  metadataBase: new URL("https://caesar-mwebembezi-portfolio.vercel.app"),
+  applicationName: "Caesar Mwebembezi Portfolio",
+  twitter: { card: "summary_large_image", title: "Caesar Mwebembezi — Web Designer", description: "Designing digital experiences with clarity, character and purpose." },
   openGraph: {
     title: "Caesar Mwebembezi — Digital Creative",
     description: "Designing digital experiences with clarity, character and purpose.",
